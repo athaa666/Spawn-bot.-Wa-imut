@@ -1,7 +1,12 @@
 {
   "name": "s-pawn-bot",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "description": "Modern WhatsApp Bot by S-pawn Team",
+  "main": "Index.js",
+  "scripts": {
+    "start": "node Index.js"
+  },
   "dependencies": {
     "axios": "^1.6.0",
     "baileys": "^6.7.0",
