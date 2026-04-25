@@ -2,15 +2,30 @@
   "name": "s-pawn-bot",
   "version": "2.0.0",
   "type": "module",
-  "description": "Modern WhatsApp Bot by S-pawn Team",
+  "description": "S-PAWN WhatsApp Bot - AI Edition by S-pawn Team",
   "main": "Index.js",
   "scripts": {
-    "start": "node Index.js"
+    "start": "node Index.js",
+    "dev": "node --watch Index.js",
+    "pm2": "pm2 start Index.js --name spawnbot && pm2 save",
+    "pm2-stop": "pm2 stop spawnbot",
+    "pm2-log": "pm2 logs spawnbot",
+    "setup": "node setup.js",
+    "reset-session": "node -e \"require('fs').rmSync('./sessions',{recursive:true,force:true});console.log('Session dihapus!')\"",
+    "reset-db": "node -e \"require('fs').writeFileSync('./database/user.json','{}');console.log('Database direset!')\""
   },
   "dependencies": {
     "axios": "^1.6.0",
     "baileys": "^6.7.0",
+    "boxen": "^7.1.1",
     "chalk": "^5.3.0",
-    "pino": "^8.17.0"
-  }
+    "node-fetch": "^3.3.2",
+    "pino": "^8.17.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "S-pawn Team",
+  "license": "MIT"
 }
